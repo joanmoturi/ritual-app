@@ -1,7 +1,7 @@
 const BASE = "/ritual-app/";
 const PREFIX = BASE === "/" ? "ritual" : `ritual:${BASE}`;
-const CACHE = `${PREFIX}-shell-25a52d0b6c5fc307`;
-const ASSETS = ["/ritual-app/","/ritual-app/index.html","/ritual-app/manifest.webmanifest","/ritual-app/icon.svg","/ritual-app/icon-192.png","/ritual-app/icon-512.png","/ritual-app/assets/index-MRTtJ7UO.js","/ritual-app/assets/DesignStudy-DpMZziRC.js","/ritual-app/assets/dist-C8iMVlV6.js","/ritual-app/assets/dm-mono-latin-400-normal--0xN8mdc.woff","/ritual-app/assets/dm-mono-latin-400-normal-4GdczIuU.woff2","/ritual-app/assets/dm-sans-latin-400-normal-BwCSEQnW.woff","/ritual-app/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2","/ritual-app/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2","/ritual-app/assets/dm-sans-latin-500-normal-Dr3UlScf.woff","/ritual-app/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2","/ritual-app/assets/dm-sans-latin-600-normal-BmdmIIQ2.woff","/ritual-app/assets/index-C0NkSwAc.css","/ritual-app/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2","/ritual-app/assets/instrument-serif-latin-400-italic-u__WvvIK.woff","/ritual-app/assets/instrument-serif-latin-400-normal-BVbkICAY.woff","/ritual-app/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2"];
+const CACHE = `${PREFIX}-shell-8f59e861b447cfac`;
+const ASSETS = ["/ritual-app/","/ritual-app/index.html","/ritual-app/manifest.webmanifest","/ritual-app/icon.svg","/ritual-app/icon-192.png","/ritual-app/icon-512.png","/ritual-app/assets/index-D-EWC0F-.js","/ritual-app/assets/DesignStudy-Dx4h4lAI.js","/ritual-app/assets/dist-C8iMVlV6.js","/ritual-app/assets/dm-mono-latin-400-normal--0xN8mdc.woff","/ritual-app/assets/dm-mono-latin-400-normal-4GdczIuU.woff2","/ritual-app/assets/dm-sans-latin-400-normal-BwCSEQnW.woff","/ritual-app/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2","/ritual-app/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2","/ritual-app/assets/dm-sans-latin-500-normal-Dr3UlScf.woff","/ritual-app/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2","/ritual-app/assets/dm-sans-latin-600-normal-BmdmIIQ2.woff","/ritual-app/assets/index-Ci5kg_TO.css","/ritual-app/assets/instrument-serif-latin-400-italic-DKMiL14s.woff2","/ritual-app/assets/instrument-serif-latin-400-italic-u__WvvIK.woff","/ritual-app/assets/instrument-serif-latin-400-normal-BVbkICAY.woff","/ritual-app/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2"];
 let pendingPush = Promise.resolve();
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)));
@@ -71,8 +71,13 @@ self.addEventListener("push", (event) => {
       `${self.location.origin}${BASE}__seen/${encodeURIComponent(data.id)}`,
     );
     if (await ids.match(key)) return;
-    await self.registration.showNotification("A little reminder from RITUAL", {
-      body: "Something you wanted to remember is coming up.",
+    const title =
+      typeof data.title === "string" && data.title.trim()
+        ? data.title.slice(0, 120)
+        : "A little reminder from RITUAL";
+    await self.registration.showNotification(title, {
+      body:
+        typeof data.body === "string" ? data.body.slice(0, 200) : "Reminder",
       icon: `${BASE}icon-192.png`,
       badge: `${BASE}icon-192.png`,
       tag: data.id,
